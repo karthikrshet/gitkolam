@@ -9,14 +9,15 @@ import { rng, shuffle } from './rng.js';
 /** @typedef {{ weave: Weave, dots: { x: number, y: number, level: number, title: string }[], joined: number }} Design */
 
 /**
- * The year: one dot per day. Where two neighbouring days were both active the line crosses between
+ * The year: one dot per day. Where two neighbouring days were both busy the line crosses between
  * them; around a quiet day it curls away. Then loops are joined until a single line remains.
  *
  * @param {Calendar} calendar @param {string} seed @returns {Design}
  */
 export function year(calendar, seed) {
   const weave = new Weave(calendar.weeks, 7);
-  const busy = (/** @type {number} */ x, /** @type {number} */ y) => (calendar.cells[(x - 1) / 2][(y - 1) / 2]?.count ?? 0) > 0;
+  const bar = busyLevel(calendar);
+  const busy = (/** @type {number} */ x, /** @type {number} */ y) => (calendar.cells[(x - 1) / 2][(y - 1) / 2]?.level ?? 0) >= bar;
   for (const node of weave.nodes()) {
     const { x, y } = node;
     const woven = x % 2 === 0 ? busy(x - 1, y) && busy(x + 1, y) : busy(x, y - 1) && busy(x, y + 1);
@@ -31,6 +32,21 @@ export function year(calendar, seed) {
       title: day ? `${day.date}: ${day.count}` : '',
     })));
   return { weave, dots, joined };
+}
+
+/**
+ * The level from which a day counts as busy for this person. Usually any activity will do. When
+ * someone is active nearly every day that would weave a plain grid, so the bar rises until at most
+ * 65% of the days pass it and the shape of the year shows again.
+ *
+ * @param {Calendar} calendar
+ */
+export function busyLevel(calendar) {
+  const days = calendar.cells.flat().filter((day) => day !== null);
+  let bar = 1;
+  while (bar < 4 && days.filter((day) => day.level >= bar).length > 0.65 * days.length) bar++;
+  // Every day the same (say, one commit a day): no day stands out, so all of them are busy.
+  return days.some((day) => day.level >= bar) ? bar : 1;
 }
 
 /**

@@ -11,7 +11,7 @@ jobs:
   draw:
     runs-on: ubuntu-latest
     steps:
-      - uses: karthikrshet/gitkolam@main
+      - uses: karthikrshet/gitkolam@v1
         with:
           outputs: |
             dist/kolam.svg?theme=light

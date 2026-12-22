@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildCalendar, toDate, toTime } from '../src/calendar.js';
-import { joinAll, medallion, symmetryGroups, year } from '../src/designs.js';
+import { busyLevel, joinAll, medallion, symmetryGroups, year } from '../src/designs.js';
 import { rng } from '../src/rng.js';
 import { CROSS, HORZ, VERT, Weave } from '../src/weave.js';
 
@@ -46,10 +46,27 @@ test('the same person and year draw the same kolam; changing one day changes it'
   assert.notDeepEqual(states(days, 'karthik'), states(changed, 'karthik'));
 });
 
-test('neighbouring active days are woven together', () => {
-  const { weave } = year(cal('full', 1, 4), 'x');
-  const crossings = weave.nodes().filter((n) => weave.get(n.x, n.y) === CROSS).length;
-  assert.ok(crossings >= weave.nodes().length - 7);
+const crossings = (calendar) => {
+  const { weave } = year(calendar, 'x');
+  return weave.nodes().filter((n) => weave.get(n.x, n.y) === CROSS).length / weave.nodes().length;
+};
+
+test('neighbouring busy days are woven together', () => {
+  const half = fakeDays('w', 0).map((d, i) => ({ ...d, count: i < 180 ? 3 : 0 }));
+  const { weave } = year(buildCalendar(half, { to: TO }), 'x');
+  for (let y = 1; y < 14; y++) assert.equal(weave.get(90 + ((y + 1) % 2), y), CROSS);
+  assert.equal(busyLevel(cal('some', 0.4)), 1);
+});
+
+test('someone active every day still gets a shape, not a plain grid', () => {
+  const calendar = cal('daily', 1);
+  assert.ok(busyLevel(calendar) > 1);
+  assert.ok(crossings(calendar) < 0.8, `${crossings(calendar)} of the nodes cross`);
+});
+
+test('one commit every single day is all busy', () => {
+  const same = fakeDays('s', 1).map((d) => ({ ...d, count: 1 }));
+  assert.equal(busyLevel(buildCalendar(same, { to: TO })), 1);
 });
 
 test('the medallion looks the same after every turn and mirror', () => {

@@ -1,0 +1,21 @@
+name: gitkolam
+description: Draw your GitHub contributions as a kolam, one unbroken line around every day of your year, for your profile README.
+author: Karthik Rajesh Shet
+branding:
+  icon: feather
+  color: orange
+inputs:
+  username:
+    description: GitHub user to draw
+    default: ${{ github.repository_owner }}
+  token:
+    description: Token used to read public contributions. The workflow's own token is enough.
+    default: ${{ github.token }}
+  outputs:
+    description: "One picture per line: path.svg?theme=dark&design=medallion&animate=false&caption=false"
+    default: |
+      dist/kolam.svg?theme=light
+      dist/kolam-dark.svg?theme=dark
+runs:
+  using: node24
+  main: src/action.js

@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/karthikrshet/gitkolam/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/karthikrshet/gitkolam/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/karthikrshet/mcp-kavach"><img alt="Checked by mcp-kavach" src="https://github.com/karthikrshet/gitkolam/actions/workflows/kavach.yml/badge.svg"></a>
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-2ea043">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -85,6 +86,7 @@ In the action, the same options go on the output line: `dist/me.svg?theme=indigo
 - The token goes to `api.github.com` only, and is never sent along a redirect.
 - Pictures contain no scripts, links or outside resources, and names are escaped.
 - The action can only write inside the workspace.
+- The files that instruct AI coding agents here are checked for hidden prompts and secrets on every pull request by [mcp-kavach](https://github.com/karthikrshet/mcp-kavach).
 - The animation stops for anyone who asks their system for reduced motion.
 
 Pin the action to a commit if you want it never to change. Reports: see [SECURITY.md](SECURITY.md).

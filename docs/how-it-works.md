@@ -16,7 +16,11 @@ With only crossings, a grid of *c* by *r* dots has exactly gcd(*c*, *r*) loops, 
 
 ## From days to nodes
 
-Between two active days: a crossing. Anywhere else: a wall. A busy month becomes a dense weave and a quiet day sits in its own ring. At this point there are usually many separate loops.
+Between two busy days: a crossing. Anywhere else: a wall. A busy month becomes a dense weave and a quiet day sits in its own ring.
+
+Busy is measured against your own year. Normally any activity counts. If you are active nearly every day, that would draw a plain grid, so the bar rises until at most 65% of your days pass it.
+
+At this point there are usually many separate loops.
 
 ## Why it can always become one line
 
@@ -27,7 +31,7 @@ Take a node where two *different* loops meet.
 
 So each change removes exactly one loop. And while at least two loops remain, some node must touch both, because the grid is connected: walk from any strand to any other through shared nodes, and somewhere on the way the loop changes. So the process ends only when one loop is left. ∎
 
-gitkolam opens walls first, so the woven, active parts stay as they are. The order is shuffled by a hash of your name: the same person and the same year always give the same drawing.
+gitkolam opens walls first, so the woven, busy parts stay as they are. The order is shuffled by a hash of your name: the same person and the same year always give the same drawing.
 
 The tests check this on 280 years, from completely empty to active every day, and on 300 random grids.
 

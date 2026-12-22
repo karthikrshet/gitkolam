@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>gitkolam: draw a year as one unbroken line</title>
+<meta name="description" content="Tap days on or off and watch one unbroken line rearrange itself around every day of the year.">
+<style>
+  :root { --floor:#8c3b2a; --ink:#fff6e6; --soft:#f3c9ab; --gold:#ffd166 }
+  * { box-sizing:border-box }
+  body { margin:0; background:#5e2418; color:var(--ink); font:16px/1.55 Georgia,'Iowan Old Style',serif }
+  main { max-width:1120px; margin:auto; padding:clamp(20px,4vw,56px) clamp(14px,3vw,32px) }
+  h1 { font-size:clamp(30px,6vw,56px); line-height:1.08; margin:0 0 12px; font-weight:500; text-wrap:balance }
+  p { max-width:62ch; color:var(--soft); margin:0 0 20px }
+  #stage { overflow-x:auto; border-radius:14px; background:var(--floor); touch-action:pan-x pan-y }
+  #stage svg { display:block; min-width:900px; width:100%; height:auto; cursor:pointer }
+  #stage.medallion svg { min-width:0; max-width:620px; margin:auto; cursor:default }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; align-items:center }
+  button, select, a.button { font:inherit; font-size:15px; min-height:44px; padding:8px 16px; border-radius:9px; border:1px solid #c98a6c; background:transparent; color:var(--ink); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center }
+  select option { color:#222 }
+  .main { background:var(--gold); color:#4a1b10; border-color:var(--gold) }
+  :focus-visible { outline:3px solid var(--gold); outline-offset:2px }
+  #status { font-variant-numeric:tabular-nums; min-height:1.6em }
+</style>
+</head>
+<body>
+<main>
+  <h1>A year, drawn as one unbroken line</h1>
+  <p>Every dot is a day. The line crosses itself where busy days meet and curls away around quiet ones, yet it never breaks. Tap a day to change it.</p>
+  <div id="stage"></div>
+  <p id="status" role="status"></p>
+  <div class="bar">
+    <button class="main" id="draw">Draw it again</button>
+    <button id="new">Another sample year</button>
+    <label>Design <select id="design"><option value="year">Year</option><option value="medallion">Medallion</option></select></label>
+    <label>Floor <select id="theme"></select></label>
+    <button id="save">Download SVG</button>
+  </div>
+  <p>This page uses an invented year and sends nothing anywhere. To draw your own contributions, add the action to your profile.</p>
+  <a class="button" href="https://github.com/karthikrshet/gitkolam#put-it-on-your-profile">Put it on your profile</a>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

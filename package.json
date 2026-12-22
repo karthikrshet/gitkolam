@@ -1,0 +1,43 @@
+{
+  "name": "gitkolam",
+  "version": "0.1.0",
+  "description": "Turn your GitHub contributions into a kolam: one unbroken line woven around every day of your year.",
+  "type": "module",
+  "bin": {
+    "gitkolam": "src/cli.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=90",
+    "typecheck": "tsc -p ."
+  },
+  "keywords": [
+    "github",
+    "contributions",
+    "profile-readme",
+    "kolam",
+    "rangoli",
+    "generative-art",
+    "svg",
+    "github-action"
+  ],
+  "author": "Karthik Rajesh Shet (https://github.com/karthikrshet)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karthikrshet/gitkolam.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

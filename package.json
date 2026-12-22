@@ -1,6 +1,6 @@
 {
   "name": "gitkolam",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Turn your GitHub contributions into a kolam: one unbroken line woven around every day of your year.",
   "type": "module",
   "bin": {

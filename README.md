@@ -19,7 +19,7 @@
 
 A [kolam](https://en.wikipedia.org/wiki/Kolam) is a drawing made at the doorstep each morning across South India: rice flour, a grid of dots, and a line that loops around every dot and returns to where it began.
 
-gitkolam draws one from your contributions. Every dot is a day. Where busy days meet, the line crosses itself. Around quiet days it curls away. However your year went, it is **always a single closed line**, and that is [proved and tested](docs/how-it-works.md), not hoped for.
+gitkolam draws one from your contributions. Every dot is a day. Where busy days meet, the line crosses itself. Around quiet days it curls away. Busy means busy *for you*, so a full year still has a shape. However it went, the drawing is **always a single closed line**, and that is [proved and tested](docs/how-it-works.md), not hoped for.
 
 ## Put it on your profile
 

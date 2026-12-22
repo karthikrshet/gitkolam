@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildCalendar, toDate, toTime } from '../src/calendar.js';
-import { joinAll, medallion, quarterTurns, year } from '../src/designs.js';
+import { joinAll, medallion, symmetryGroups, year } from '../src/designs.js';
 import { rng } from '../src/rng.js';
 import { CROSS, HORZ, VERT, Weave } from '../src/weave.js';
 
@@ -52,22 +52,25 @@ test('neighbouring active days are woven together', () => {
   assert.ok(crossings >= weave.nodes().length - 7);
 });
 
-test('the medallion looks the same after a quarter turn', () => {
+test('the medallion looks the same after every turn and mirror', () => {
   for (let i = 0; i < 40; i++) {
     const { weave } = medallion(cal(`m${i}`, (i % 11) / 10), `u${i}`);
     const c = weave.cols;
     for (const n of weave.nodes()) {
       const here = weave.get(n.x, n.y);
-      const there = weave.get(2 * c - n.y, n.x);
-      assert.equal(there, here === CROSS ? CROSS : here === VERT ? HORZ : VERT);
+      const turned = here === CROSS ? CROSS : here === VERT ? HORZ : VERT;
+      assert.equal(weave.get(2 * c - n.y, n.x), turned, 'quarter turn');
+      assert.equal(weave.get(2 * c - n.x, n.y), here, 'left-right mirror');
+      assert.equal(weave.get(n.y, n.x), turned, 'diagonal mirror');
     }
   }
 });
 
-test('an 11 by 11 medallion has 55 groups of four', () => {
-  const orbits = quarterTurns(new Weave(11, 11));
-  assert.equal(orbits.length, 55);
-  assert.ok(orbits.every((o) => o.length === 4));
+test('a 15 by 15 medallion has 56 groups, enough for a year of weeks', () => {
+  const groups = symmetryGroups(new Weave(15, 15));
+  assert.equal(groups.length, 56);
+  assert.equal(groups.flat().length, 420);
+  assert.ok(groups.every((g) => g.length === 4 || g.length === 8));
 });
 
 test('tiny calendars still work', () => {

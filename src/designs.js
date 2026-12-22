@@ -71,17 +71,17 @@ export function joinAll(weave, random) {
 }
 
 /**
- * The medallion: a square kolam with four-fold turning symmetry. The newest 55 weeks sit in rings,
- * oldest at the centre. A busy week crosses, a middling one opens, a quiet one closes.
+ * The medallion: a square kolam with the full symmetry of the square: turns and mirrors. The weeks sit
+ * in rings, oldest at the centre. A busy week crosses, a middling one opens, a quiet one closes.
  *
- * An 11 by 11 grid has 220 inner nodes, which is 55 groups of four under quarter turns.
+ * A 15 by 15 grid has 420 inner nodes in 56 symmetric groups: room for all 53 weeks of a year.
  *
  * @param {Calendar} calendar @param {string} seed @returns {Design}
  */
 export function medallion(calendar, seed) {
-  const size = 11;
+  const size = 15;
   const weave = new Weave(size, size);
-  const orbits = quarterTurns(weave);
+  const orbits = symmetryGroups(weave);
   const weeks = calendar.cells.map((week) => week.reduce((sum, day) => sum + (day?.count ?? 0), 0));
   const active = weeks.filter((n) => n > 0).sort((a, b) => a - b);
   const middle = active[Math.floor(active.length / 2)] ?? 0;
@@ -122,25 +122,20 @@ export function medallion(calendar, seed) {
   return { weave, dots, joined };
 }
 
-/** Groups of nodes that a quarter turn maps onto each other, from the centre outwards. @param {Weave} weave */
-export function quarterTurns(weave) {
+/**
+ * Groups of nodes that the eight symmetries of the square map onto each other, centre outwards.
+ * @param {Weave} weave a square weave
+ */
+export function symmetryGroups(weave) {
   const c = weave.cols;
-  const seen = new Set();
-  /** @type {import('./weave.js').Point[][]} */
-  const orbits = [];
+  /** @type {Map<string, import('./weave.js').Point[]>} */
+  const groups = new Map();
   const distance = (/** @type {{x:number,y:number}} */ n) => (n.x - c) ** 2 + (n.y - c) ** 2;
-  for (const start of weave.nodes().sort((a, b) => distance(a) - distance(b) || a.y - b.y || a.x - b.x)) {
-    if (seen.has(weave.index(start.x, start.y))) continue;
-    const orbit = [];
-    let node = start;
-    do {
-      orbit.push(node);
-      seen.add(weave.index(node.x, node.y));
-      node = { x: 2 * c - node.y, y: node.x };
-    } while (node.x !== start.x || node.y !== start.y);
-    orbits.push(orbit);
+  for (const node of weave.nodes().sort((a, b) => distance(a) - distance(b))) {
+    const key = [Math.abs(node.x - c), Math.abs(node.y - c)].sort((a, b) => a - b).join();
+    groups.set(key, [...(groups.get(key) ?? []), node]);
   }
-  return orbits;
+  return [...groups.values()];
 }
 
 /** @param {Weave} weave @param {import('./weave.js').Point[]} orbit @param {'cross'|'open'|'close'} kind */
